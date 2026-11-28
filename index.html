@@ -127,7 +127,7 @@
           </div>
         </div>
 
-        <!-- Triple Rectangle avec couleur dynamique et inscription directe -->
+        <!-- Triple Rectangle -->
         <div class="lg:col-span-5 w-full max-w-md mx-auto">
           <div class="p-4 sm:p-5 rounded-3xl bg-white/70 border border-noirChaud/15 shadow-sm space-y-3">
             
@@ -322,7 +322,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
         <div>
           <span class="text-xs uppercase tracking-[0.25em] text-vertOlive font-medium block mb-2">
-            AGENDA
+            L'ANNUAIRE
           </span>
           <h2 class="font-serif-title text-3xl sm:text-5xl font-normal text-noirChaud">
             Les femmes inspirantes du club
@@ -342,38 +342,14 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 mb-10 pb-2 border-b border-noirChaud/10" id="filter-buttons">
-        <button data-cat="all" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud font-medium bg-noirChaud text-ivoire">
-          Toutes
-        </button>
-        <button data-cat="Bien-être" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud/15 bg-white text-brunCacao">
-          Bien-être
-        </button>
-        <button data-cat="Sport & Santé" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud/15 bg-white text-brunCacao">
-          Sport & Santé
-        </button>
-        <button data-cat="Création" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud/15 bg-white text-brunCacao">
-          Création
-        </button>
-        <button data-cat="Événementiel" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud/15 bg-white text-brunCacao">
-          Événementiel
-        </button>
-        <button data-cat="Coaching" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud/15 bg-white text-brunCacao">
-          Coaching
-        </button>
-        <button data-cat="Communication" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud/15 bg-white text-brunCacao">
-          Communication
-        </button>
-        <button data-cat="Restauration" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud/15 bg-white text-brunCacao">
-          Restauration
-        </button>
-      </div>
+      <!-- Boutons de filtres générés dynamiquement depuis Supabase -->
+      <div class="flex flex-wrap items-center gap-2 mb-10 pb-2 border-b border-noirChaud/10" id="filter-buttons"></div>
 
       <div id="members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
     </div>
   </section>
 
-  <!-- MOTS DES MEMBRES (AVIS DYNAMIQUES) -->
+  <!-- MOTS DES MEMBRES -->
   <section class="py-20 bg-[#FAF7F2] border-t border-noirChaud/10">
     <div class="max-w-5xl mx-auto px-6">
       <div class="text-center mb-14">
@@ -384,9 +360,7 @@
         </p>
       </div>
 
-      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Rendu JS : Avis par défaut + Avis Supabase -->
-      </div>
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
@@ -512,9 +486,7 @@
         </span>
       </div>
 
-      <div id="agenda-list" class="space-y-6">
-        <!-- Rendu dynamique JS -->
-      </div>
+      <div id="agenda-list" class="space-y-6"></div>
     </div>
   </section>
 
@@ -630,6 +602,7 @@
         <span id="modal-cat" class="text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-medium inline-block mb-3">Catégorie</span>
         <h3 id="modal-name" class="font-serif-title text-3xl text-noirChaud font-normal">Prénom Nom</h3>
         <p id="modal-role" class="text-sm text-brunCacao font-medium mt-1">Métier / Spécialité</p>
+        <p id="modal-insta" class="text-xs text-ambre mt-1 hidden"></p>
       </div>
 
       <div class="text-xs sm:text-sm text-brunCacao font-light leading-relaxed border-t border-b border-noirChaud/10 py-4" id="modal-bio"></div>
@@ -656,17 +629,17 @@
       'Interview insolite': { cardBg: '#F2EFEB', badgeBg: '#2B2521', badgeText: '#F5F1EB', accentColor: '#2B2521' }
     };
 
-    const categoryThemes = {
+    let categoryThemes = {
       'Bien-être': { bg: '#787960', text: '#F5F1EB', borderHover: '#787960', cardHoverBg: '#F3F4ED' },
       'Sport & Santé': { bg: '#C38B3D', text: '#24211F', borderHover: '#C38B3D', cardHoverBg: '#FAF5ED' },
       'Création': { bg: '#E5BFCF', text: '#24211F', borderHover: '#D4A4B8', cardHoverBg: '#FAF0F4' },
       'Événementiel': { bg: '#4D4038', text: '#F5F1EB', borderHover: '#4D4038', cardHoverBg: '#F5F2F0' },
       'Coaching': { bg: '#6B6E55', text: '#F5F1EB', borderHover: '#6B6E55', cardHoverBg: '#F3F4EE' },
       'Communication': { bg: '#B87A28', text: '#F5F1EB', borderHover: '#B87A28', cardHoverBg: '#FAF6EE' },
-      'Restauration': { bg: '#2B2521', text: '#F5F1EB', borderHover: '#2B2521', cardHoverBg: '#F2EFEB' }
+      'Restauration': { bg: '#2B2521', text: '#F5F1EB', borderHover: '#2B2521', cardHoverBg: '#F2EFEB' },
+      'Enseignement et formation': { bg: '#8C6D53', text: '#F5F1EB', borderHover: '#8C6D53', cardHoverBg: '#F7F3EF' }
     };
 
-    // Membres de base garantis
     const defaultMembers = [
       { name: "Gwenäelle LE MEN", role: "Praticienne en soins énergétiques", category: "Bien-être", bio: "Accompagnement holistique, rééquilibrage des énergies et soins apaisants." },
       { name: "Aurélie AHNEE", role: "En cours de création", category: "Création", bio: "En phase de conception et de lancement de son univers entrepreneurial." },
@@ -687,7 +660,6 @@
     let currentCategory = 'all';
     let searchQuery = '';
 
-    // Événements par défaut
     const defaultEvents = [
       {
         title: "Café Connexion doux",
@@ -718,14 +690,12 @@
       }
     ];
 
-    // Avis par défaut
     const defaultReviews = [
       { quote: "Sortir de mon cabinet et retrouver des femmes qui partagent les mêmes défis a tout changé dans mon quotidien. On repart avec une énergie incroyable.", author_name: "Astrid", author_role: "Sophrologue" },
       { quote: "Ici, pas besoin de pitcher ou de vendre. On s’assied, on boit un café, on échange sur le vrai. C’est la parenthèse indispensable de mon mois.", author_name: "Elena", author_role: "Photographe" },
       { quote: "J'ai trouvé ici non seulement des consœurs bienveillantes, mais aussi de superbes amitiés et de vraies opportunités de travail collaboratif.", author_name: "Zoé", author_role: "Community Manager" }
     ];
 
-    // 1. Rendu Hero & Événements
     function renderHeroEvent(ev) {
       if (!ev) return;
       const theme = eventThemes[ev.type] || eventThemes['Café Connexion'];
@@ -768,7 +738,37 @@
       }).join('');
     }
 
-    // 2. Rendu Membres
+    function renderFilterButtons(catList) {
+      const container = document.getElementById('filter-buttons');
+      const allCats = ['all', ...catList];
+      container.innerHTML = allCats.map(cat => {
+        const isActive = cat === currentCategory;
+        const label = cat === 'all' ? 'Toutes' : cat;
+        let styleStr = '';
+        if (isActive) {
+          if (cat === 'all') {
+            styleStr = 'background-color: #24211F; color: #F5F1EB; border-color: #24211F;';
+          } else {
+            const t = categoryThemes[cat] || { bg: '#C38B3D', text: '#24211F' };
+            styleStr = `background-color: ${t.bg}; color: ${t.text}; border-color: ${t.bg};`;
+          }
+        }
+        return `
+          <button data-cat="${cat}" style="${styleStr}" class="filter-btn px-4 py-1.5 rounded-full text-xs transition-all border border-noirChaud/15 ${isActive ? 'font-medium' : 'bg-white text-brunCacao'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.getAttribute('data-cat');
+          renderFilterButtons(catList);
+          renderMembers();
+        });
+      });
+    }
+
     const membersGrid = document.getElementById('members-grid');
     function renderMembers() {
       membersGrid.innerHTML = '';
@@ -826,7 +826,6 @@
       });
     }
 
-    // 3. Rendu Avis
     function renderReviews(reviews) {
       const container = document.getElementById('reviews-grid');
       container.innerHTML = reviews.map(r => `
@@ -840,9 +839,26 @@
       `).join('');
     }
 
-    // CHARGEMENT EN DIRECT DEPUIS SUPABASE
     async function initSupabaseData() {
-      // Événements
+      // 1. Catégories
+      let catNames = Object.keys(categoryThemes);
+      try {
+        const { data: dbCats } = await supabaseClient.from('categories').select('*').order('id', { ascending: true });
+        if (dbCats && dbCats.length > 0) {
+          dbCats.forEach(c => {
+            categoryThemes[c.name] = {
+              bg: c.bg_color || '#C38B3D',
+              text: c.text_color || '#24211F',
+              borderHover: c.bg_color || '#C38B3D',
+              cardHoverBg: '#FAF6EF'
+            };
+          });
+          catNames = dbCats.map(c => c.name);
+        }
+      } catch (e) {}
+      renderFilterButtons(catNames);
+
+      // 2. Événements
       try {
         const { data: dbEvents } = await supabaseClient.from('events').select('*').order('created_at', { ascending: false });
         if (dbEvents && dbEvents.length > 0) {
@@ -858,18 +874,20 @@
         renderAgenda(defaultEvents);
       }
 
-      // Membres
+      // 3. Membres
       try {
         const { data: dbMembers } = await supabaseClient.from('members').select('*').order('created_at', { ascending: false });
         if (dbMembers && dbMembers.length > 0) {
-          allMembers = [...dbMembers, ...defaultMembers];
+          allMembers = dbMembers.filter(m => m.is_visible !== false);
+        } else {
+          allMembers = defaultMembers;
         }
         renderMembers();
       } catch (err) {
         renderMembers();
       }
 
-      // Avis
+      // 4. Avis
       try {
         const { data: dbReviews } = await supabaseClient.from('reviews').select('*').order('created_at', { ascending: false });
         if (dbReviews && dbReviews.length > 0) {
@@ -882,7 +900,6 @@
       }
     }
 
-    // Modal profil
     const modal = document.getElementById('member-modal');
     function openModal(m, theme) {
       document.getElementById('modal-name').textContent = m.name;
@@ -891,7 +908,16 @@
       modalCat.textContent = m.category;
       modalCat.style.backgroundColor = theme.bg;
       modalCat.style.color = theme.text;
-      document.getElementById('modal-bio').textContent = m.bio;
+      
+      const instaEl = document.getElementById('modal-insta');
+      if (m.instagram) {
+        instaEl.textContent = `Instagram : ${m.instagram}`;
+        instaEl.classList.remove('hidden');
+      } else {
+        instaEl.classList.add('hidden');
+      }
+
+      document.getElementById('modal-bio').textContent = m.bio || '';
       document.getElementById('modal-contact-btn').href = `mailto:heliaclub29@gmail.com?subject=Contact via Hélia - ${encodeURIComponent(m.name)}`;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -900,41 +926,15 @@
     document.getElementById('close-modal').addEventListener('click', () => modal.classList.add('hidden'));
     document.getElementById('modal-dismiss').addEventListener('click', () => modal.classList.add('hidden'));
 
-    // Filtres & recherche
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => {
-          b.style.backgroundColor = '#FFFFFF';
-          b.style.color = '#4D4038';
-          b.classList.remove('font-medium');
-        });
-        const cat = btn.getAttribute('data-cat');
-        currentCategory = cat;
-        if (cat === 'all') {
-          btn.style.backgroundColor = '#24211F';
-          btn.style.color = '#F5F1EB';
-        } else {
-          const t = categoryThemes[cat];
-          btn.style.backgroundColor = t.bg;
-          btn.style.color = t.text;
-        }
-        btn.classList.add('font-medium');
-        renderMembers();
-      });
-    });
-
     document.getElementById('search-input').addEventListener('input', (e) => {
       searchQuery = e.target.value.toLowerCase().trim();
       renderMembers();
     });
 
-    // Menu Mobile
     document.getElementById('menu-btn').addEventListener('click', () => {
       document.getElementById('mobile-menu').classList.toggle('hidden');
     });
 
-    // Lancement
     initSupabaseData();
   </script>
 </body>
